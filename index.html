@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrismisDex — Join the Waitlist</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;700;900&display=swap');
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cyan: #00e5ff;
+      --purple: #8b5cf6;
+      --blue: #3b82f6;
+      --deep-purple: #6d28d9;
+      --bg: #020715;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ===== CANVAS ===== */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== NOISE OVERLAY ===== */
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 150px 150px;
+    }
+
+    /* ===== LAYOUT ===== */
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 60px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(2,7,21,0.8);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      position: relative;
+    }
+
+    .logo-icon svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 8px rgba(139,92,246,0.8));
+    }
+
+    .logo-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo-text span.prismis {
+      background: linear-gradient(135deg, #a78bfa, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-text span.dex {
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0,229,255,0.6);
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(0,229,255,0.3);
+      background: rgba(0,229,255,0.06);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cyan);
+      letter-spacing: 0.5px;
+    }
+
+    .header-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      padding-top: 80px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(139,92,246,0.4);
+      background: rgba(139,92,246,0.08);
+      font-size: 12px;
+      font-weight: 600;
+      color: #c4b5fd;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .prism-crystal {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(42px, 7vw, 80px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    h1 .prismis {
+      background: linear-gradient(135deg, #a78bfa 0%, #c4b5fd 40%, #e0d7ff 60%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(167,139,250,0.4));
+    }
+
+    h1 .dex {
+      color: var(--cyan);
+      text-shadow: 0 0 40px rgba(0,229,255,0.5), 0 0 80px rgba(0,229,255,0.2);
+    }
+
+    .tagline {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(14px, 2.5vw, 20px);
+      font-weight: 400;
+      color: var(--cyan);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: fadeUp 0.8s 0.2s ease both;
+      text-shadow: 0 0 20px rgba(0,229,255,0.4);
+    }
+
+    .subtitle {
+      font-size: clamp(15px, 2vw, 18px);
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .subtitle strong {
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+    }
+
+    /* ===== FEATURE PILLS ===== */
+    .feature-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .pill-icon {
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+    }
+
+    .pill-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ===== WAITLIST CARD ===== */
+    .waitlist-card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(139,92,246,0.25);
+      border-radius: 24px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.8s 0.5s ease both;
+      box-shadow:
+        0 0 0 1px rgba(139,92,246,0.1),
+        0 24px 80px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    .card-glow {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 120px;
+      background: radial-gradient(ellipse, rgba(139,92,246,0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.25);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="email"],
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px 13px 42px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    input::placeholder {
+      color: rgba(255,255,255,0.2);
+    }
+
+    input:focus {
+      border-color: rgba(139,92,246,0.6);
+      background: rgba(139,92,246,0.07);
+      box-shadow: 0 0 0 3px rgba(139,92,246,0.12);
+    }
+
+    input.valid {
+      border-color: rgba(0,229,255,0.4);
+    }
+
+    .btn-join {
+      width: 100%;
+      padding: 15px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 50%, #0ea5e9 100%);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 24px rgba(124,58,237,0.4);
+    }
+
+    .btn-join::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .btn-join:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 32px rgba(124,58,237,0.5);
+    }
+
+    .btn-join:hover::before {
+      opacity: 1;
+    }
+
+    .btn-join:active {
+      transform: translateY(0);
+    }
+
+    .btn-join.loading {
+      pointer-events: none;
+    }
+
+    .btn-shine {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shine 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      0% { left: -100%; }
+      30%, 100% { left: 150%; }
+    }
+
+    .privacy-note {
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+      margin-top: 16px;
+    }
+
+    /* ===== SUCCESS STATE ===== */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .success-state.visible {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0,229,255,0.15), rgba(139,92,246,0.15));
+      border: 1px solid rgba(0,229,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+    }
+
+    .success-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .success-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    /* ===== STATS ===== */
+    .stats-row {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 48px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.7s ease both;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 2px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 28px 20px 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .social-link:hover {
+      border-color: rgba(0,229,255,0.4);
+      background: rgba(0,229,255,0.06);
+      color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .social-link svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ===== FLOATING PRISMS ===== */
+    .prism-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: prismFloat var(--dur, 12s) var(--delay, 0s) ease-in-out infinite;
+    }
+
+    @keyframes prismFloat {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: var(--max-opacity, 0.4); }
+      90% { opacity: var(--max-opacity, 0.4); }
+      100% { transform: translateY(-80px) rotate(20deg); opacity: 0; }
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      header { padding: 14px 20px; }
+      .waitlist-card { padding: 28px 22px; }
+      .feature-pills { gap: 12px; }
+      .stats-row { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="noise"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="triGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a78bfa"/>
+            <stop offset="50%" stop-color="#c4b5fd"/>
+            <stop offset="100%" stop-color="#60a5fa"/>
+          </linearGradient>
+          <linearGradient id="triGrad2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7c3aed"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+        <polygon points="20,3 37,34 3,34" fill="url(#triGrad)" opacity="0.9"/>
+        <polygon points="20,11 30,30 10,30" fill="url(#triGrad2)" opacity="0.7"/>
+        <polygon points="20,3 37,34 20,34" fill="rgba(255,255,255,0.08)"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="prismis">PRISMIS</span><span class="dex">DEX</span>
+    </div>
+  </div>
+  <div class="header-badge">Waitlist Open</div>
+</header>
+
+<!-- MAIN PAGE -->
+<div class="page">
+  <section class="hero">
+    <div class="eyebrow">
+      <span class="prism-crystal"></span>
+      The Next Generation of DeFi
+    </div>
+
+    <h1><span class="prismis">PRISMIS</span><span class="dex">DEX</span></h1>
+    <div class="tagline">Trade. Earn. Grow.</div>
+
+    <p class="subtitle">
+      The <strong>Next Prism of DeFi</strong> — a decentralized exchange built for speed, security, and true financial freedom. Join thousands securing their spot before launch.
+    </p>
+
+    <div class="feature-pills">
+      <div class="pill">
+        <span class="pill-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </span>
+        Secure
+      </div>
+      <div class="pill-sep"></div>
+      <div class="pill">
+        <span class="pill-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </span>
+        Lightning Fast
+      </div>
+      <div class="pill-sep"></div>
+      <div class="pill">
+        <span class="pill-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </span>
+        Decentralized
+      </div>
+    </div>
+
+    <!-- WAITLIST CARD -->
+    <div class="waitlist-card">
+      <div class="card-glow"></div>
+
+      <!-- FORM STATE -->
+      <div id="form-state">
+        <div class="card-title">Join the Waitlist</div>
+        <div class="card-desc">Be among the first to experience the future of decentralized trading.</div>
+
+        <form id="waitlist-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              <input type="email" id="email" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="xhandle">X (Twitter) Handle</label>
+            <div class="input-wrap">
+              <span class="input-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </span>
+              <input type="text" id="xhandle" placeholder="@yourhandle" required autocomplete="off" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-join" id="join-btn">
+            <span class="btn-shine"></span>
+            <span id="btn-text">Secure My Spot →</span>
+          </button>
+        </form>
+
+        <p class="privacy-note">🔒 No spam, ever. We respect your privacy.</p>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div class="success-state" id="success-state">
+        <div class="success-icon">✦</div>
+        <div class="success-title">You're on the list!</div>
+        <p class="success-desc">
+          Welcome to the PrismisDex community.<br/>
+          We'll notify you the moment early access opens.<br/>
+          <span style="color: var(--cyan); font-weight: 500;">Stay close — something big is coming.</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-value" id="count-waitlist">4,200+</div>
+        <div class="stat-label">On Waitlist</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">0%</div>
+        <div class="stat-label">Trading Fees*</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">∞</div>
+        <div class="stat-label">Possibilities</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="https://x.com/prismisdex" target="_blank" rel="noopener noreferrer" class="social-link">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+      Follow us @prismisdex
+    </a>
+    <p class="footer-copy">© 2025 PrismisDex. All rights reserved. *During early access period.</p>
+  </div>
+</footer>
+
+<script>
+  /* ===================================================
+     CANVAS BACKGROUND — particles + prism light rays
+  =================================================== */
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+
+  let W, H, particles = [], rays = [];
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); initScene(); });
+
+  // Particle
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(initial) {
+      this.x = Math.random() * W;
+      this.y = initial ? Math.random() * H : H + 10;
+      this.size = Math.random() * 2 + 0.5;
+      this.speedY = -(Math.random() * 0.5 + 0.1);
+      this.speedX = (Math.random() - 0.5) * 0.3;
+      this.opacity = Math.random() * 0.6 + 0.1;
+      this.colorType = Math.random();
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      if (this.y < -10) this.reset(false);
+    }
+    draw() {
+      const color = this.colorType < 0.33
+        ? `rgba(0,229,255,${this.opacity})`
+        : this.colorType < 0.66
+          ? `rgba(139,92,246,${this.opacity})`
+          : `rgba(96,165,250,${this.opacity})`;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+  }
+
+  // Light Ray
+  class Ray {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H * 0.5;
+      this.angle = Math.random() * Math.PI * 2;
+      this.length = Math.random() * 300 + 150;
+      this.width = Math.random() * 2 + 0.5;
+      this.opacity = Math.random() * 0.12 + 0.02;
+      this.speed = (Math.random() - 0.5) * 0.003;
+      this.colorType = Math.random();
+      this.life = 0;
+      this.maxLife = Math.random() * 200 + 100;
+    }
+    update() {
+      this.angle += this.speed;
+      this.life++;
+      if (this.life > this.maxLife) this.reset();
+    }
+    draw() {
+      const progress = this.life / this.maxLife;
+      const alpha = this.opacity * Math.sin(progress * Math.PI);
+      const color = this.colorType < 0.5
+        ? `rgba(0,229,255,${alpha})`
+        : `rgba(139,92,246,${alpha})`;
+      const x2 = this.x + Math.cos(this.angle) * this.length;
+      const y2 = this.y + Math.sin(this.angle) * this.length;
+      const grad = ctx.createLinearGradient(this.x, this.y, x2, y2);
+      grad.addColorStop(0, color);
+      grad.addColorStop(1, 'transparent');
+      ctx.beginPath();
+      ctx.moveTo(this.x, this.y);
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = this.width;
+      ctx.stroke();
+    }
+  }
+
+  // Prism shape
+  function drawPrism(x, y, size, rotation, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.globalAlpha = alpha;
+
+    const pts = [
+      [0, -size],
+      [size * 0.866, size * 0.5],
+      [-size * 0.866, size * 0.5]
+    ];
+
+    const grad = ctx.createLinearGradient(-size, -size, size, size);
+    grad.addColorStop(0, 'rgba(167,139,250,0.6)');
+    grad.addColorStop(0.5, 'rgba(96,165,250,0.4)');
+    grad.addColorStop(1, 'rgba(0,229,255,0.2)');
+
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(139,92,246,0.04)';
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  let prisms = [];
+  function initScene() {
+    particles = Array.from({ length: 120 }, () => new Particle());
+    rays = Array.from({ length: 18 }, () => new Ray());
+    prisms = Array.from({ length: 6 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      size: Math.random() * 60 + 20,
+      rotation: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.002,
+      opacity: Math.random() * 0.3 + 0.05
+    }));
+  }
+  initScene();
+
+  // Nebula blobs
+  const blobs = [
+    { x: 0.15, y: 0.25, r: 0.35, c: 'rgba(109,40,217,' },
+    { x: 0.85, y: 0.2, r: 0.3, c: 'rgba(14,165,233,' },
+    { x: 0.5, y: 0.7, r: 0.4, c: 'rgba(79,70,229,' },
+  ];
+
+  function drawBackground() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Base gradient
+    const bgGrad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H));
+    bgGrad.addColorStop(0, '#06071a');
+    bgGrad.addColorStop(1, '#020715');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Nebula
+    blobs.forEach(b => {
+      const g = ctx.createRadialGradient(b.x*W, b.y*H, 0, b.x*W, b.y*H, b.r*Math.max(W,H));
+      g.addColorStop(0, b.c + '0.12)');
+      g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    });
+  }
+
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t++;
+
+    drawBackground();
+
+    // Rays
+    rays.forEach(r => { r.update(); r.draw(); });
+
+    // Prisms
+    prisms.forEach(p => {
+      p.rotation += p.rotSpeed;
+      drawPrism(p.x, p.y, p.size, p.rotation, p.opacity);
+    });
+
+    // Particles
+    particles.forEach(p => { p.update(); p.draw(); });
+  }
+  animate();
+
+  /* ===================================================
+     MOUSE PARALLAX
+  =================================================== */
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    blobs[0].x = 0.15 + mouseX * 0.03;
+    blobs[0].y = 0.25 + mouseY * 0.03;
+    blobs[1].x = 0.85 + mouseX * -0.04;
+    blobs[1].y = 0.2 + mouseY * -0.03;
+  });
+
+  /* ===================================================
+     FORM HANDLING
+  =================================================== */
+  const form = document.getElementById('waitlist-form');
+  const emailInput = document.getElementById('email');
+  const xInput = document.getElementById('xhandle');
+  const joinBtn = document.getElementById('join-btn');
+  const btnText = document.getElementById('btn-text');
+  const formState = document.getElementById('form-state');
+  const successState = document.getElementById('success-state');
+
+  function isValidEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+  }
+
+  function isValidX(v) {
+    const val = v.trim().replace(/^@/, '');
+    return val.length >= 1 && val.length <= 50 && /^[A-Za-z0-9_]+$/.test(val);
+  }
+
+  emailInput.addEventListener('input', () => {
+    emailInput.classList.toggle('valid', isValidEmail(emailInput.value));
+  });
+
+  xInput.addEventListener('input', () => {
+    xInput.classList.toggle('valid', isValidX(xInput.value));
+    // Auto-add @ prefix hint
+    if (xInput.value && !xInput.value.startsWith('@')) {
+      // just let user type freely
+    }
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const emailVal = emailInput.value.trim();
+    const xVal = xInput.value.trim();
+
+    if (!isValidEmail(emailVal)) {
+      emailInput.focus();
+      emailInput.style.borderColor = 'rgba(239,68,68,0.6)';
+      setTimeout(() => emailInput.style.borderColor = '', 1200);
+      return;
+    }
+
+    if (!isValidX(xVal)) {
+      xInput.focus();
+      xInput.style.borderColor = 'rgba(239,68,68,0.6)';
+      setTimeout(() => xInput.style.borderColor = '', 1200);
+      return;
+    }
+
+    // Simulate loading
+    joinBtn.classList.add('loading');
+    btnText.textContent = 'Securing your spot...';
+
+    await new Promise(r => setTimeout(r, 1400));
+
+    // Store locally (and you could wire up a real endpoint here)
+    try {
+      const existing = JSON.parse(localStorage.getItem('pdex_waitlist') || '[]');
+      existing.push({ email: emailVal, x: xVal.replace(/^@/, ''), ts: Date.now() });
+      localStorage.setItem('pdex_waitlist', JSON.stringify(existing));
+    } catch(_) {}
+
+    // Show success
+    formState.style.display = 'none';
+    successState.classList.add('visible');
+
+    // Update count display
+    const countEl = document.getElementById('count-waitlist');
+    const num = parseInt(countEl.textContent) + 1;
+    countEl.textContent = num.toLocaleString() + '+';
+  });
+
+  /* ===================================================
+     ANIMATED COUNTER on scroll into view
+  =================================================== */
+  function animateCount(el, target, suffix) {
+    let start = 0;
+    const duration = 2000;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const countEl = document.getElementById('count-waitlist');
+  let counted = false;
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !counted) {
+      counted = true;
+      animateCount(countEl, 4200, '+');
+    }
+  });
+  obs.observe(countEl);
+</script>
+
+</body>
+</html>
